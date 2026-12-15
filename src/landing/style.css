@@ -391,16 +391,6 @@ h1 {
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
   @supports (animation-timeline: view()) {
-    @keyframes come-in {
-      from {
-        transform: translateY(35px);
-        opacity: 0.2;
-      }
-      to {
-        transform: none;
-        opacity: 1;
-      }
-    }
     @keyframes horizon {
       from {
         transform: scale(1.09);
@@ -408,15 +398,6 @@ h1 {
       to {
         transform: scale(1);
       }
-    }
-    .quote,
-    .support-copy,
-    .chooser,
-    .timeline,
-    .application form {
-      animation: come-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
     }
     .skyline {
       animation: horizon linear both;

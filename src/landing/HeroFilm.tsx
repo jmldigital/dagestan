@@ -124,3 +124,34 @@ export function HeroFilm() {
     </>
   )
 }
+
+const localTime = (zone: string) =>
+  new Intl.DateTimeFormat('ru-RU', {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: zone,
+  })
+const dagestan = localTime('Europe/Moscow')
+const beijing = localTime('Asia/Shanghai')
+
+export function Clocks() {
+  const [now, setNow] = useState(Date.now)
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 10000)
+    return () => clearInterval(timer)
+  }, [])
+  return (
+    <div className="clocks glass" aria-label="Местное время">
+      <span>
+        Махачкала <time>{dagestan.format(now)}</time>
+      </span>
+      <svg width="76" height="18" viewBox="0 0 76 18" aria-hidden="true" fill="currentColor">
+        <path d="M0 9h27m22 0h27" stroke="currentColor" strokeDasharray="2 3" opacity=".8" />
+        <path d="m36 10-5-3-1.6.7L32 10l-2.6 2.4 1.6.6 5-2h1l-2 6 1.8-.5 4-5.8c7-.3 7-2.5 0-2.8l-4-5.6L35 2l2 6h-1Z" />
+      </svg>
+      <span>
+        Пекин <time>{beijing.format(now)}</time>
+      </span>
+    </div>
+  )
+}

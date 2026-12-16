@@ -1,13 +1,13 @@
 import { useState, useRef, useEffect } from 'react'
 import './landing.css'
-import { Globe } from './Globe'
+import cities from './media/cities.webp'
 import mountains from './media/mountains.webp'
-import digital from './media/tech-0.webp'
-import production from './media/tech-1.webp'
-import biotech from './media/tech-2.webp'
-import energy from './media/tech-3.webp'
-import agriculture from './media/tech-4.webp'
-import transport from './media/tech-5.webp'
+import digital from './media/sector-0.webp'
+import production from './media/sector-1.webp'
+import biotech from './media/sector-2.webp'
+import energy from './media/sector-3.webp'
+import agriculture from './media/sector-4.webp'
+import transport from './media/sector-5.webp'
 
 const sectors = [
   [
@@ -49,8 +49,8 @@ const slides = [
   'Как вы планируете выйти на рынок Китая, какие партнёры и поддержка нужны',
 ]
 const links = [
-  ['sectors', 'Направления'],
-  ['support', 'Меры поддержки'],
+  ['sectors', 'Кому подходит'],
+  ['support', 'Возможности'],
   ['steps', 'Как участвовать'],
 ]
 
@@ -127,7 +127,7 @@ function Header() {
           К заявке <Arrow />
         </a>
       </nav>
-      <a className="btn outline glass" href="#apply">
+      <a className="btn dark" href="#apply">
         К заявке <Arrow />
       </a>
       <button
@@ -145,28 +145,25 @@ function Header() {
 }
 
 const facts = [
-  ['Приём заявок', 'До 1 апреля 2027 года', 'M4 5h20v20H4zM4 11h20M9 2v6m10-6v6M8 16h3m4 0h5M8 20h6'],
+  ['Срок подачи', 'До 1 апреля 2027 года', 'M4 5h20v20H4zM4 11h20M9 2v6m10-6v6M8 16h3m4 0h5M8 20h6'],
   [
     'Рекомендуемая стадия',
     'Прототип или готовый продукт',
     'M14 2 25 8v12l-11 6-11-6V8zM3 8l11 6 11-6m-11 6v12M8 5l11 6v5',
   ],
-  ['Что потребуется', 'ИНН, контакты и презентация', 'M5 2h12l6 6v18H5zM17 2v7h6M9 13h10M9 17h10M9 21h7'],
+  ['Для заявки', 'ИНН, контакты и презентация', 'M5 2h12l6 6v18H5zM17 2v7h6M9 13h10M9 17h10M9 21h7'],
 ]
 
 function Hero() {
   return (
     <>
       <section className="hero">
+        <img className="panorama" alt="" fetchPriority="high" src={cities} />
         <div className="intro">
           <div className="label">Отбор технологических проектов</div>
-          <h1>
-            Из Дагестана
-            <br />
-            на рынок Китая
-          </h1>
+          <h1>Из Дагестана на рынок Китая</h1>
           <p>
-            Ищете заказчика или партнёра в Китае? Вместе с представительством Фонда «Сколково» в КНР оценим
+            Ищете заказчика или партнёра в Китае? Вместе с представительством Фонда «Сколково» в КНР оценим
             перспективы вашей разработки.
           </p>
           <div className="actions">
@@ -174,16 +171,15 @@ function Hero() {
               Подготовить заявку <Arrow />
             </a>
             <a href="#sectors">
-              Подробнее <Arrow down />
+              Кому подходит <Arrow down />
             </a>
           </div>
         </div>
-        <Globe />
       </section>
       <div className="facts">
         <dl>
           {facts.map(([label, info, d]) => (
-            <div className="glass" key={label}>
+            <div key={label}>
               <dt>
                 <svg
                   width="28"
@@ -210,7 +206,7 @@ function Hero() {
 
 function Quote() {
   return (
-    <section id="about" className="quote glass">
+    <section id="about" className="quote">
       <img
         className="portrait"
         loading="lazy"
@@ -254,9 +250,9 @@ function Support() {
         <div className="label">Возможности</div>
         <h2>Поддержка китайских партнёров</h2>
         <div className="fund">
-          <div className="glass">
-            <h3>Грантовая поддержка</h3>
+          <div>
             <div className="amount">до 25 млн ₽</div>
+            <h3>Грантовая поддержка</h3>
             <p>Вид и размер поддержки зависят от результатов отбора и условий программы.</p>
           </div>
           <ul>
@@ -298,16 +294,12 @@ function Sectors() {
   const shift = (step: number) => select((i) => (i + step + sectors.length) % sectors.length)
   return (
     <section id="sectors" className="sectors inner">
-      <div className="section-head">
-        <div>
-          <div className="label">Кому подходит</div>
-          <h2>Направления отбора</h2>
-        </div>
-        <p className="lead">
-          Приглашаем команды из Дагестана с разработками в одном из шести направлений. Рекомендуемая стадия —
-          работающий прототип или готовый продукт (TRL 5–6 и выше).
-        </p>
-      </div>
+      <div className="label">Кому подходит</div>
+      <h2>Направления отбора</h2>
+      <p className="lead">
+        Приглашаем команды из Дагестана с разработками в одном из шести направлений. Рекомендуемая стадия —
+        работающий прототип или готовый продукт (TRL 5–6 и выше).
+      </p>
       <div className="chooser">
         <div className="choices" role="group" aria-label="Выберите направление">
           {sectors.map(([title], i) => (
@@ -325,7 +317,7 @@ function Sectors() {
         </div>
         <div
           ref={stage}
-          className="showcase glass"
+          className="showcase"
           id="selected-sector"
           aria-live="polite"
           aria-atomic="true"
@@ -364,26 +356,27 @@ function Sectors() {
 function Steps() {
   return (
     <section id="steps" className="steps inner">
-      <div className="label">Порядок отбора</div>
-      <h2>Как участвовать</h2>
+      <h2>
+        Как <strong>участвовать</strong>
+      </h2>
       <div className="timeline">
-        <article className="glass">
+        <article>
           <span>01</span>
           <h3>Подготовьте презентацию</h3>
           <p>Покажите, какую задачу решает продукт, кто им пользуется и что вы уже проверили.</p>
         </article>
-        <article className="glass">
+        <article>
           <span>02</span>
           <h3>Оставьте заявку</h3>
           <p>Укажите контакты и ИНН организации, приложите презентацию проекта.</p>
         </article>
-        <article className="glass">
+        <article>
           <span>03</span>
           <h3>Оценка проекта</h3>
           <p>Эксперты рассмотрят проект и оценят его потенциал для выхода на китайский рынок.</p>
         </article>
       </div>
-      <details className="glass">
+      <details>
         <summary>Что включить в презентацию</summary>
         <ol>
           {slides.map((x, i) => (
@@ -407,7 +400,7 @@ function Application() {
         <div className="label">До 1 апреля 2027 года</div>
         <h2>
           Заявка <br />
-          на участие
+          <strong>на участие</strong>
         </h2>
         <p>
           Демонстрационная форма. Можно проверить заполнение полей и прикрепить презентацию. Данные остаются в
@@ -415,7 +408,6 @@ function Application() {
         </p>
       </div>
       <form
-        className="glass"
         onSubmit={(e) => {
           e.preventDefault()
           setPreview(true)
@@ -481,33 +473,20 @@ function Application() {
   )
 }
 
-function moveHighlight(event: React.PointerEvent<HTMLElement>) {
-  if (event.pointerType !== 'mouse') return
-  const panel = (event.target as Element).closest<HTMLElement>('.glass')
-  if (!panel) return
-  const { left, top } = panel.getBoundingClientRect()
-  panel.style.setProperty('--glint', `${event.clientX - left}px ${event.clientY - top}px`)
-}
-
 export function Landing() {
   return (
     <>
-      <main id="top" onPointerMove={moveHighlight}>
-        <div className="opening">
-          <Header />
-          <Hero />
-        </div>
-        <Sectors />
+      <main id="top">
+        <Header />
+        <Hero />
         <Quote />
+        <Sectors />
         <Support />
         <Steps />
         <Application />
       </main>
       <footer>
         <Brands />
-        <a className="credits" href="/credits.txt">
-          Источники графики
-        </a>
         <a href="#top">Наверх ↑</a>
       </footer>
     </>

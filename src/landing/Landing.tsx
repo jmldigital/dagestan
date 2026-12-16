@@ -1,9 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
-import { createRoot } from 'react-dom/client'
-import './style.css'
-import { Clocks, HeroFilm } from './HeroFilm'
-
-import skyline from './media/beijing.webp'
+import './landing.css'
+import cities from './media/cities.webp'
+import mountains from './media/mountains.webp'
 import digital from './media/sector-0.webp'
 import production from './media/sector-1.webp'
 import biotech from './media/sector-2.webp'
@@ -41,19 +39,18 @@ const sectors = [
 ]
 
 const slides = [
-  'Почему сейчас — тренды и спрос в Китае и мире',
+  'Почему продукт нужен сейчас и как меняется спрос в Китае и мире',
   'Проблема клиента, продукт и бизнес-модель',
   'Технология, отличия от аналогов и результаты испытаний',
   'Рынок Китая, конкуренты и первые клиенты',
   'Команда — опыт основателей, роли и компетенции',
   'Динамика продаж, затраты, инвестиции и прогноз',
   'План реализации, ресурсы и ожидаемые результаты',
-  'Выход в Китай — регион, партнёры, сроки и необходимая поддержка',
+  'Как вы планируете выйти на рынок Китая, какие партнёры и поддержка нужны',
 ]
 const links = [
-  ['about', 'О программе'],
-  ['support', 'Поддержка'],
-  ['sectors', 'Направления'],
+  ['sectors', 'Кому подходит'],
+  ['support', 'Возможности'],
   ['steps', 'Как участвовать'],
 ]
 
@@ -110,7 +107,7 @@ function Header() {
   }, [open])
   return (
     <header
-      className={'glass masthead' + (open ? ' expanded' : '')}
+      className={'masthead' + (open ? ' expanded' : '')}
       ref={head}
       onKeyDown={(e) => {
         if (e.key === 'Escape') setOpen(false)
@@ -127,11 +124,11 @@ function Header() {
           </a>
         ))}
         <a className="compact" href="#apply">
-          Подать заявку <Arrow />
+          К заявке <Arrow />
         </a>
       </nav>
       <a className="btn dark" href="#apply">
-        Подать заявку <Arrow />
+        К заявке <Arrow />
       </a>
       <button
         className="menu"
@@ -147,73 +144,94 @@ function Header() {
   )
 }
 
-function Knot() {
-  return (
-    <svg className="knot" viewBox="0 0 100 100" aria-hidden="true">
-      <defs>
-        <linearGradient id="silk" x1="0" x2="1" y1="0" y2="1">
-          <stop stopColor="#f00b2d" />
-          <stop offset=".26" stopColor="#ff4752" />
-          <stop offset=".5" stopColor="#ad001c" />
-          <stop offset=".78" stopColor="#ff2636" />
-          <stop offset="1" stopColor="#dc0017" />
-        </linearGradient>
-      </defs>
-      <path d="M6 21 21 6Q53 41 94 79L79 94Q43 53 6 21Z" fill="url(#silk)" />
-      <path d="M6 79Q49 44 79 6L94 21Q56 52 21 94Z" fill="url(#silk)" />
-    </svg>
-  )
-}
+const facts = [
+  ['Срок подачи', 'До 1 апреля 2027 года', 'M4 5h20v20H4zM4 11h20M9 2v6m10-6v6M8 16h3m4 0h5M8 20h6'],
+  [
+    'Рекомендуемая стадия',
+    'Прототип или готовый продукт',
+    'M14 2 25 8v12l-11 6-11-6V8zM3 8l11 6 11-6m-11 6v12M8 5l11 6v5',
+  ],
+  ['Для заявки', 'ИНН, контакты и презентация', 'M5 2h12l6 6v18H5zM17 2v7h6M9 13h10M9 17h10M9 21h7'],
+]
 
 function Hero() {
   return (
-    <section className="hero" id="top">
-      <HeroFilm />
-      <div className="intro">
-        <div className="deadline glass">
-          <i />
-          Приём заявок до 1 апреля 2027 года
+    <>
+      <section className="hero">
+        <img className="panorama" alt="" fetchPriority="high" src={cities} />
+        <div className="intro">
+          <div className="label">Отбор технологических проектов</div>
+          <h1>Из Дагестана на рынок Китая</h1>
+          <p>
+            Ищете заказчика или партнёра в Китае? Вместе с представительством Фонда «Сколково» в КНР оценим
+            перспективы вашей разработки.
+          </p>
+          <div className="actions">
+            <a href="#apply" className="btn">
+              Подготовить заявку <Arrow />
+            </a>
+            <a href="#sectors">
+              Кому подходит <Arrow down />
+            </a>
+          </div>
         </div>
-        <h1 aria-label="Дагестан × Китай">
-          Дагестан
-          <Knot />
-          Китай
-        </h1>
-        <p>
-          Вместе с представительством «Сколково» в КНР отбираем технологические проекты для выхода на рынок
-          Китая
-        </p>
-        <div className="actions">
-          <a className="btn" href="#apply">
-            Подать заявку <Arrow />
-          </a>
-          <a className="btn secondary glass" href="#about">
-            О программе <Arrow down />
-          </a>
-        </div>
+      </section>
+      <div className="facts">
+        <dl>
+          {facts.map(([label, info, d]) => (
+            <div key={label}>
+              <dt>
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 28 28"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.45"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={d} />
+                </svg>
+                {label}
+              </dt>
+              <dd>{info}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-      <Clocks />
-    </section>
+    </>
   )
 }
 
 function Quote() {
   return (
-    <section id="about" className="quote inner">
-      <div className="portrait">
-        <img loading="lazy" src="/portrait.webp" alt="Магомед Рамазанов" width="297" height="395" />
-      </div>
-      <div>
-        <svg className="mark" aria-hidden="true" viewBox="0 0 72 48" fill="currentColor">
-          <path d="M0 46V30Q0 6 28 1v10q-14 4-14 13h16v22ZM39 46V30Q39 6 67 1v10q-14 4-14 13h16v22Z" />
-        </svg>
+    <section id="about" className="quote">
+      <img
+        className="portrait"
+        loading="lazy"
+        src={mountains}
+        width="1849"
+        height="851"
+        alt="Магомед Рамазанов"
+      />
+      <figure>
+        <div className="mark" aria-hidden="true">
+          “
+        </div>
         <blockquote>
-          Мы должны быть полезны для бизнеса в первую очередь. Наша цель — создание таких условий, при которых
-          честно работающие предприниматели чувствовали бы поддержку со стороны государства.
+          <p>
+            Мы должны быть <em>полезны для бизнеса</em> в первую очередь.
+          </p>
+          <p>
+            Наша цель — создание таких условий, при которых честно работающие предприниматели чувствовали бы
+            поддержку со стороны государства.
+          </p>
         </blockquote>
-        <strong>Магомед Рамазанов</strong>
-        <p>Председатель Правительства Республики Дагестан</p>
-      </div>
+        <figcaption>
+          <strong>Магомед Рамазанов</strong>Председатель Правительства Республики Дагестан
+        </figcaption>
+      </figure>
     </section>
   )
 }
@@ -227,17 +245,16 @@ const benefits = [
 
 function Support() {
   return (
-    <section id="support" className="support scene">
-      <img alt="" className="skyline" src={skyline} loading="lazy" width="1672" height="941" />
-      <div className="support-copy">
-        <h2>
-          Поддержка
-          <br />
-          <strong>китайских партнёров</strong>
-        </h2>
-        <div className="fund glass">
-          <div className="amount">до 25 млн ₽</div>
-          <h3>Грантовая поддержка</h3>
+    <section id="support" className="support">
+      <div className="inner">
+        <div className="label">Возможности</div>
+        <h2>Поддержка китайских партнёров</h2>
+        <div className="fund">
+          <div>
+            <div className="amount">до 25 млн ₽</div>
+            <h3>Грантовая поддержка</h3>
+            <p>Вид и размер поддержки зависят от результатов отбора и условий программы.</p>
+          </div>
           <ul>
             {benefits.map(([label, icon]) => (
               <li key={label}>
@@ -258,7 +275,6 @@ function Support() {
               </li>
             ))}
           </ul>
-          <p>Меры поддержки зависят от условий программы и результатов отбора.</p>
         </div>
       </div>
     </section>
@@ -278,14 +294,13 @@ function Sectors() {
   const shift = (step: number) => select((i) => (i + step + sectors.length) % sectors.length)
   return (
     <section id="sectors" className="sectors inner">
-      <h2>
-        Приоритетные <strong>направления</strong>
-      </h2>
+      <div className="label">Кому подходит</div>
+      <h2>Направления отбора</h2>
       <p className="lead">
-        Рекомендуемый уровень готовности — TRL 5–6 и выше. У команды уже есть прототип или идут первые
-        испытания.
+        Приглашаем команды из Дагестана с разработками в одном из шести направлений. Рекомендуемая стадия —
+        работающий прототип или готовый продукт (TRL 5–6 и выше).
       </p>
-      <div className="chooser glass">
+      <div className="chooser">
         <div className="choices" role="group" aria-label="Выберите направление">
           {sectors.map(([title], i) => (
             <button
@@ -348,7 +363,7 @@ function Steps() {
         <article>
           <span>01</span>
           <h3>Подготовьте презентацию</h3>
-          <p>Коротко расскажите о проекте, команде и планах выхода на рынок Китая.</p>
+          <p>Покажите, какую задачу решает продукт, кто им пользуется и что вы уже проверили.</p>
         </article>
         <article>
           <span>02</span>
@@ -357,12 +372,12 @@ function Steps() {
         </article>
         <article>
           <span>03</span>
-          <h3>Пройдите отбор</h3>
+          <h3>Оценка проекта</h3>
           <p>Эксперты рассмотрят проект и оценят его потенциал для выхода на китайский рынок.</p>
         </article>
       </div>
-      <details className="glass">
-        <summary>Структура презентации</summary>
+      <details>
+        <summary>Что включить в презентацию</summary>
         <ol>
           {slides.map((x, i) => (
             <li key={x}>
@@ -380,20 +395,19 @@ function Application() {
   const [file, setFile] = useState('')
   const [preview, setPreview] = useState(false)
   return (
-    <section className="application scene" id="apply">
+    <section className="application" id="apply">
       <div className="apply-info">
-        <div className="deadline glass">
-          <i />
-          До 1 апреля 2027 года
-        </div>
+        <div className="label">До 1 апреля 2027 года</div>
         <h2>
           Заявка <br />
           <strong>на участие</strong>
         </h2>
-        <p>Это локальный макет. Данные и файл остаются в браузере и никуда не отправляются.</p>
+        <p>
+          Демонстрационная форма. Можно проверить заполнение полей и прикрепить презентацию. Данные остаются в
+          вашем браузере.
+        </p>
       </div>
       <form
-        className="glass"
         onSubmit={(e) => {
           e.preventDefault()
           setPreview(true)
@@ -459,15 +473,15 @@ function Application() {
   )
 }
 
-function App() {
+export function Landing() {
   return (
     <>
-      <Header />
-      <main>
+      <main id="top">
+        <Header />
         <Hero />
         <Quote />
-        <Support />
         <Sectors />
+        <Support />
         <Steps />
         <Application />
       </main>
@@ -478,5 +492,3 @@ function App() {
     </>
   )
 }
-
-createRoot(document.getElementById('root')!).render(<App />)

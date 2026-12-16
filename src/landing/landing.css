@@ -730,26 +730,6 @@ figcaption strong {
   line-height: 1.25;
 }
 .fund p,
-.apply-info {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.apply-info::after {
-  content: '';
-  align-self: flex-end;
-  margin-top: clamp(22px, 3vw, 56px);
-  margin-right: calc(-1 * var(--gutter));
-  width: min(52vw, 900px);
-  aspect-ratio: 1000/340;
-  background: url('./media/horizon.svg') center/contain no-repeat;
-  opacity: 0.67;
-  pointer-events: none;
-  mask-image:
-    linear-gradient(90deg, transparent, #000 22%, #000 85%, transparent),
-    linear-gradient(#000 65%, transparent);
-  mask-composite: intersect;
-}
 .application p {
   max-width: 28em;
   font-size: 0.95em;
@@ -845,6 +825,26 @@ ol span {
   grid-template-columns: 1fr 1.14fr;
   gap: var(--gutter);
   padding: var(--section) 0;
+}
+.apply-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.apply-info::after {
+  content: '';
+  align-self: flex-end;
+  margin-top: clamp(22px, 3vw, 56px);
+  margin-right: calc(-1 * var(--gutter));
+  width: min(52vw, 900px);
+  aspect-ratio: 1000/340;
+  background: url('./media/horizon.svg') center/contain no-repeat;
+  opacity: 0.67;
+  pointer-events: none;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 22%, #000 85%, transparent),
+    linear-gradient(#000 65%, transparent);
+  mask-composite: intersect;
 }
 .application p {
   margin-top: 1.4em;

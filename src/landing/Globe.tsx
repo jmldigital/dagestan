@@ -19,7 +19,7 @@ export function Globe() {
     <div className="globe">
       <img src={asia} alt="" fetchPriority="high" width="2000" height="1200" />
       <svg viewBox="0 0 2800 1680" fill="none" aria-hidden="true">
-        <g stroke="var(--aqua)" opacity=".48" strokeWidth="1.7">
+        <g stroke="var(--sky)" opacity=".48" strokeWidth="1.7">
           <path d="M1059 677Q455 66 678 885 M1969 888Q2120 105 2586 893 M1059 677Q1584 741 1680 1495" />
           <path
             strokeDasharray="8 12"

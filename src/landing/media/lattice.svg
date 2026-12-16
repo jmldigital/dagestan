@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 760" opacity=".145" fill="none" stroke="#67e5dd" stroke-width="1.4" stroke-linejoin="round">
+  <defs>
+    <g id="fret">
+      <path d="M-36-142v44h54v-28h-36v14H2m34-30v60h-94v-44h-17v61h45v25h-34m53-25H51v26h-62z"/>
+      <path d="M52-133v32h19v-20M70-112h21v60H69v-28H55M-26-146v6h52v-6"/>
+    </g>
+  </defs>
+  <g transform="translate(260 370)">
+    <circle r="149"/><circle r="157"/><circle r="170" stroke-dasharray="1 7" stroke-width="2"/>
+    <use href="#fret"/><use href="#fret" transform="rotate(90)"/><use href="#fret" transform="rotate(180)"/><use href="#fret" transform="rotate(270)"/>
+    <path d="M-21-22H22V22H-21zM-33-34H34V34H-33z"/>
+  </g>
+  <path d="M420 78h-91l-99 99v13M420 100h-80l-80 80M420 49h-95L182 192M420 633h-95l-71-71M420 666h-90l-100-100M420 596h-98l-45-45M166 530l-74 74v125M137 212L74 149V39"/>
+  <path d="M187 531l-73 73v70M115 224L53 162V82" stroke-dasharray="3 8"/>
+  <circle cx="230" cy="194" r="4"/><circle cx="260" cy="183" r="3"/><circle cx="254" cy="562" r="4"/><circle cx="230" cy="566" r="4"/><circle cx="137" cy="212" r="3"/><circle cx="166" cy="530" r="3"/>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#27ccd0" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#27ccd0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#6cffe2" stop-opacity=".65"/>
+      <stop offset=".74" stop-color="#55dfe3" stop-opacity=".37"/>
+      <stop offset="1" stop-color="#55dfe3" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#54ffe0" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#54ffe0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="mesh" width="13" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".85" fill="#7af4f1" opacity=".45"/>
+    </pattern>
+    <g id="point">
+      <circle r="15" fill="url(#halo)" opacity=".6"/>
+      <circle r="3" fill="#a2ffeb"/>
+    </g>
+    <!-- Tapered stone towers, with projecting cornice and slit windows. -->
+    <g id="tower" fill="#07374a" stroke="#72e9dc" stroke-width="1.5">
+      <path d="M-24 0l6-108 24-5 15 7 4 106M6-113L8 0"/>
+      <path d="M-18-103l-4-7v-8l28-6 19 8v7l-4 6-15-6zM-22-110l28-6 19 7M6-124v15"/>
+      <path d="M-9-99v6m4-7v6m-2 16v9m0 14v5m21-44v6m1 19v4M-11-9v-20q4-9 9-1v20"/>
+      <path opacity=".5" d="M-19-83l24-5M-20-62l26-4M-21-43l27-4M-13-114v-5m30 7v-6"/>
+    </g>
+    <!-- A curved eave and its gallery, repeated at decreasing scale. -->
+    <g id="tier" stroke="#77ece0" stroke-width="1.6" fill="#053649">
+      <path d="M-38 0v-29H38V0M-32 0v-30M-18 0v-30M0 0v-30M18 0v-30M32 0v-30"/>
+      <path d="M-47 0v-9h94v9M-42-5h84M-40-18h80M-39-22h78"/>
+      <path d="M-65-39Q-47-21-19-55h38Q47-21 65-39Q55-24 37-24h-74Q-55-24-65-39Z"/>
+      <path d="M-60-34Q-27-23 0-35Q27-23 60-34M0-35v-19M-16-53l-17 20M16-53l17 20M-56-29v6m112-6v6"/>
+    </g>
+    <path id="ridge" d="M-10 159l68-40 23 7 31-16 40 33 46-22 38 18 42-11 60 17 42-52 23 5 37-31 45 38 27 1 36 40 44-25 55 18 43-27 79 42 57-40 24 6 72-32 47 35 48-5 40 30"/>
+    <path id="crest" d="M-10 139l77 29 44 2 52 33 60 9 23 14 54-7 32-19 42 6 46 28 31-6 81 30 55-16 46-27 41 5 40-30 76-5 51 9 65-25 66 8"/>
+    <path id="arc" d="M342 77Q520-42 751 28"/>
+  </defs>
+  <g stroke="#6cebe3" stroke-width="1.2">
+    <use href="#ridge" fill="url(#mist)" opacity=".49"/>
+    <use href="#ridge" transform="translate(0 11)" opacity=".23" stroke-dasharray="2 6"/>
+    <path opacity=".33" d="M0 87l110 24 88 10 51-33 31 40 122-30 38-31 25 61 47-22 22 58 74-43 50 42 41-51 8 61 71-19 110 50 112-66M0 197l110-86 4 43 84-33-46 22 66 25 18-29 102 6 62-26 35 62 30-53 77 63 116-28 41-51 90 91 96-63 81-22"/>
+    <path opacity=".58" d="M0 179l46-32 33 12 35-5 52 33 52-19 13 9 51-12 42 15 46-10 30-51 28 12 12 23 25-26 78 63 38-7 33-21 53 24 40-14 40 23 69-30 63 17 67-36 74 15"/>
+    <path opacity=".55" fill="url(#mesh)" stroke="none" d="M0 179l46-32 33 12 35-5 52 33 52-19 13 9 51-12 42 15 46-10 30-51 28 12 12 23 25-26 78 63 38-7 33-21 53 24 40-14 40 23 69-30 63 17 67-36 74 15V310H0Z"/>
+  </g>
+  <g fill="#89fff5" opacity=".62">
+    <circle cx="110" cy="111" r="2"/><circle cx="218" cy="168" r="2"/>
+    <circle cx="400" cy="119" r="2.5"/><circle cx="465" cy="128" r="2"/>
+    <circle cx="543" cy="191" r="2.5"/><circle cx="699" cy="112" r="2"/>
+    <circle cx="946" cy="147" r="2"/>
+  </g>
+  <g opacity=".84">
+    <use href="#tower" transform="translate(269 218) scale(.71)"/>
+    <use href="#tower" transform="translate(342 203)"/>
+    <use href="#tower" transform="translate(391 218) scale(.55)"/>
+    <path stroke="#83e7dd" fill="#07374a" d="M211 220v-26l22-8 22 7v28m33-10v-33l17-5 14 2v31m80 18v-23l18-6 23 9v32"/>
+    <use href="#tier" transform="translate(751 191)"/>
+    <use href="#tier" transform="translate(751 148) scale(.84)"/>
+    <use href="#tier" transform="translate(751 112) scale(.68)"/>
+    <use href="#tier" transform="translate(751 83) scale(.56)"/>
+    <path stroke="#77ece0" stroke-width="1.7" d="M740 53q11-3 11-16 0 13 11 16m-11-16V26m-3 16h6m-7 4h8m-69 145h130m-139 6h148"/>
+  </g>
+  <g stroke="url(#ink)" stroke-width="1.35">
+    <use href="#crest" fill="url(#mist)"/>
+    <use href="#crest" y="10" opacity=".56"/>
+    <use href="#crest" y="21" opacity=".35"/>
+    <path d="M0 222l116-28 138 77 116-50 153 85 121-47 121-28 49 14 99-43 91 5M0 286l87-28 129 55 90-35 47 7 78-18 72 66 191-45 38 28 67-29 92-26 111 51"/>
+  </g>
+  <use href="#arc" stroke="#74ffe6" stroke-width="1.45" opacity=".78"/>
+  <use href="#arc" stroke="#4ccac7" stroke-dasharray="2 7" y="9" opacity=".72"/>
+  <use href="#point" x="342" y="77"/><use href="#point" x="751" y="28"/>
+</svg>

@@ -127,7 +127,7 @@ function Header() {
           К заявке <Arrow />
         </a>
       </nav>
-      <a className="btn outline" href="#apply">
+      <a className="btn outline glass" href="#apply">
         К заявке <Arrow />
       </a>
       <button
@@ -183,7 +183,7 @@ function Hero() {
       <div className="facts">
         <dl>
           {facts.map(([label, info, d]) => (
-            <div key={label}>
+            <div className="glass" key={label}>
               <dt>
                 <svg
                   width="28"
@@ -210,7 +210,7 @@ function Hero() {
 
 function Quote() {
   return (
-    <section id="about" className="quote">
+    <section id="about" className="quote glass">
       <img
         className="portrait"
         loading="lazy"
@@ -254,7 +254,7 @@ function Support() {
         <div className="label">Возможности</div>
         <h2>Поддержка китайских партнёров</h2>
         <div className="fund">
-          <div>
+          <div className="glass">
             <h3>Грантовая поддержка</h3>
             <div className="amount">до 25 млн ₽</div>
             <p>Вид и размер поддержки зависят от результатов отбора и условий программы.</p>
@@ -325,7 +325,7 @@ function Sectors() {
         </div>
         <div
           ref={stage}
-          className="showcase"
+          className="showcase glass"
           id="selected-sector"
           aria-live="polite"
           aria-atomic="true"
@@ -367,23 +367,23 @@ function Steps() {
       <div className="label">Порядок отбора</div>
       <h2>Как участвовать</h2>
       <div className="timeline">
-        <article>
+        <article className="glass">
           <span>01</span>
           <h3>Подготовьте презентацию</h3>
           <p>Покажите, какую задачу решает продукт, кто им пользуется и что вы уже проверили.</p>
         </article>
-        <article>
+        <article className="glass">
           <span>02</span>
           <h3>Оставьте заявку</h3>
           <p>Укажите контакты и ИНН организации, приложите презентацию проекта.</p>
         </article>
-        <article>
+        <article className="glass">
           <span>03</span>
           <h3>Оценка проекта</h3>
           <p>Эксперты рассмотрят проект и оценят его потенциал для выхода на китайский рынок.</p>
         </article>
       </div>
-      <details>
+      <details className="glass">
         <summary>Что включить в презентацию</summary>
         <ol>
           {slides.map((x, i) => (
@@ -415,6 +415,7 @@ function Application() {
         </p>
       </div>
       <form
+        className="glass"
         onSubmit={(e) => {
           e.preventDefault()
           setPreview(true)
@@ -480,10 +481,18 @@ function Application() {
   )
 }
 
+function moveHighlight(event: React.PointerEvent<HTMLElement>) {
+  if (event.pointerType !== 'mouse') return
+  const panel = (event.target as Element).closest<HTMLElement>('.glass')
+  if (!panel) return
+  const { left, top } = panel.getBoundingClientRect()
+  panel.style.setProperty('--glint', `${event.clientX - left}px ${event.clientY - top}px`)
+}
+
 export function Landing() {
   return (
     <>
-      <main id="top">
+      <main id="top" onPointerMove={moveHighlight}>
         <div className="opening">
           <Header />
           <Hero />

@@ -474,14 +474,12 @@ export function Landing() {
         <Application />
       </main>
       <footer>
-        <div className="footer-row">
-          <Brands />
-          <a href="#top">Наверх ↑</a>
-        </div>
+        <Brands />
         <div className="legal">
           <span>Политика обработки персональных данных</span>
           <span>Согласие на обработку и передачу персональных данных</span>
         </div>
+        <a href="#top">Наверх ↑</a>
       </footer>
     </>
   )

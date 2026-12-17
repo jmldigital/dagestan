@@ -144,63 +144,47 @@ function Header() {
   )
 }
 
-const facts = [
-  ['Срок подачи', 'До 1 апреля 2027 года', 'M4 5h20v20H4zM4 11h20M9 2v6m10-6v6M8 16h3m4 0h5M8 20h6'],
-  [
-    'Рекомендуемая стадия',
-    'Прототип или готовый продукт',
-    'M14 2 25 8v12l-11 6-11-6V8zM3 8l11 6 11-6m-11 6v12M8 5l11 6v5',
-  ],
-  ['Для заявки', 'ИНН, контакты и презентация', 'M5 2h12l6 6v18H5zM17 2v7h6M9 13h10M9 17h10M9 21h7'],
-]
+function Deadline() {
+  return <time dateTime="2027-04-01">1 апреля 2027 года</time>
+}
 
 function Hero() {
   return (
-    <>
-      <section className="hero">
-        <img className="panorama" alt="" fetchPriority="high" src={cities} />
-        <div className="intro">
-          <div className="label">Отбор технологических проектов</div>
-          <h1>Из Дагестана на рынок Китая</h1>
-          <p>
-            Ищете заказчика или партнёра в Китае? Вместе с представительством Фонда «Сколково» в КНР оценим
-            перспективы вашей разработки.
-          </p>
-          <div className="actions">
-            <a href="#apply" className="btn">
-              Подготовить заявку <Arrow />
-            </a>
-            <a href="#sectors">
-              Кому подходит <Arrow down />
-            </a>
-          </div>
+    <section className="hero">
+      <img className="panorama" alt="" fetchPriority="high" src={cities} />
+      <div className="intro">
+        <div className="label">Отбор технологических проектов</div>
+        <h1>Из Дагестана на рынок Китая</h1>
+        <p>
+          Ищете заказчика или партнёра в Китае? Вместе с представительством Фонда «Сколково» в КНР оценим
+          перспективы вашей разработки.
+        </p>
+        <div className="actions">
+          <a href="#apply" className="btn">
+            Подготовить заявку <Arrow />
+          </a>
+          <span className="deadline">
+            <svg
+              aria-hidden="true"
+              width="24"
+              height="24"
+              viewBox="0 0 28 28"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+            >
+              <rect x="4" y="5" width="20" height="20" rx="3" />
+              <path d="M4 11h20M9 2v6m10-6v6M9 16h3m4 0h3M9 20h3" />
+            </svg>
+            <span>
+              Сбор заявок до&nbsp;
+              <Deadline />
+            </span>
+          </span>
         </div>
-      </section>
-      <div className="facts">
-        <dl>
-          {facts.map(([label, info, d]) => (
-            <div key={label}>
-              <dt>
-                <svg
-                  width="28"
-                  height="28"
-                  viewBox="0 0 28 28"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.45"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d={d} />
-                </svg>
-                {label}
-              </dt>
-              <dd>{info}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
-    </>
+    </section>
   )
 }
 
@@ -297,8 +281,11 @@ function Sectors() {
       <div className="label">Кому подходит</div>
       <h2>Направления отбора</h2>
       <p className="lead">
-        Приглашаем команды из Дагестана с разработками в одном из шести направлений. Рекомендуемая стадия —
-        работающий прототип или готовый продукт (TRL 5–6 и выше).
+        Приглашаем команды, предпринимателей и компании из Дагестана с разработками в одном из шести
+        направлений.
+      </p>
+      <p className="lead">
+        Рекомендуемая стадия готовности проекта — работающий прототип или готовый продукт (TRL 5–6 и выше).
       </p>
       <div className="chooser">
         <div className="choices" role="group" aria-label="Выберите направление">
@@ -372,12 +359,12 @@ function Steps() {
         </article>
         <article>
           <span>03</span>
-          <h3>Оценка проекта</h3>
+          <h3>Пройдите оценку</h3>
           <p>Эксперты рассмотрят проект и оценят его потенциал для выхода на китайский рынок.</p>
         </article>
       </div>
       <details>
-        <summary>Что включить в презентацию</summary>
+        <summary>Рекомендуемая структура презентации проекта</summary>
         <ol>
           {slides.map((x, i) => (
             <li key={x}>
@@ -397,15 +384,16 @@ function Application() {
   return (
     <section className="application" id="apply">
       <div className="apply-info">
-        <div className="label">До 1 апреля 2027 года</div>
+        <div className="label">
+          <span>
+            До&nbsp;
+            <Deadline />
+          </span>
+        </div>
         <h2>
           Заявка <br />
           <strong>на участие</strong>
         </h2>
-        <p>
-          Демонстрационная форма. Можно проверить заполнение полей и прикрепить презентацию. Данные остаются в
-          вашем браузере.
-        </p>
       </div>
       <form
         onSubmit={(e) => {
@@ -466,7 +454,7 @@ function Application() {
           Проверить заявку <Arrow />
         </button>
         {preview && (
-          <p role="status">Обязательные поля заполнены. В демонстрационной версии отправка отключена.</p>
+          <p role="status">Обязательные поля заполнены. Заявка не отправлена: отправка пока не подключена.</p>
         )}
       </form>
     </section>
@@ -486,8 +474,14 @@ export function Landing() {
         <Application />
       </main>
       <footer>
-        <Brands />
-        <a href="#top">Наверх ↑</a>
+        <div className="footer-row">
+          <Brands />
+          <a href="#top">Наверх ↑</a>
+        </div>
+        <div className="legal">
+          <span>Политика обработки персональных данных</span>
+          <span>Согласие на обработку и передачу персональных данных</span>
+        </div>
       </footer>
     </>
   )

@@ -35,8 +35,6 @@ h1,
 h2,
 h3,
 p,
-dl,
-dd,
 ul,
 ol,
 figure,
@@ -72,7 +70,7 @@ svg {
   outline-offset: 4px;
 }
 .masthead,
-footer,
+.footer-row,
 nav,
 .brands,
 .btn,
@@ -86,7 +84,7 @@ summary,
   align-items: center;
 }
 .masthead,
-footer {
+.footer-row {
   margin: 0 var(--side);
   height: clamp(74px, 6.1vw, 110px);
   justify-content: space-between;
@@ -126,8 +124,7 @@ nav {
   margin-right: 3.85vw;
 }
 nav a:hover,
-footer a:hover,
-.actions a:not(.btn):hover {
+footer a:hover {
   color: var(--red);
 }
 .menu,
@@ -147,7 +144,7 @@ footer a:hover,
   transition: background 0.22s;
 }
 .btn svg,
-.actions a svg {
+.deadline svg {
   width: 1.36em;
   height: auto;
   transition: transform 0.22s;
@@ -233,8 +230,13 @@ h1 {
   font-size: clamp(14px, 1.1vw, 22px);
   font-weight: 570;
 }
-.actions a:last-child {
-  gap: 0.52em;
+.deadline {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+}
+.deadline svg {
+  color: var(--red);
 }
 .actions .btn svg,
 form .btn svg {
@@ -243,44 +245,6 @@ form .btn svg {
 .actions .btn:hover svg,
 form .btn:hover svg {
   transform: translateX(4px) rotate(45deg);
-}
-.facts {
-  background: var(--ink);
-  color: var(--cream);
-}
-dl {
-  display: grid;
-  grid-template-columns: 28% 37% 35%;
-  padding: 1.78vw var(--side);
-}
-dl div {
-  position: relative;
-  padding-left: 3.5vw;
-}
-dl div + div {
-  border-left: 1px solid #ffffff38;
-  padding-left: 6.5vw;
-}
-dt {
-  color: #d5e0e8;
-  font-size: clamp(12px, 0.97vw, 20px);
-}
-dt svg {
-  position: absolute;
-  color: #f6c995;
-  width: 2.2vw;
-  height: auto;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-dl div + div svg {
-  left: 3vw;
-}
-dd {
-  font-size: clamp(14px, 1.22vw, 26px);
-  font-weight: 600;
-  margin-top: 0.14em;
 }
 .quote {
   background: #041930;
@@ -364,6 +328,9 @@ h2 strong {
   max-width: 44em;
   margin-top: 1.2em;
   color: #435362;
+}
+.lead + .lead {
+  margin-top: 0.55em;
 }
 .chooser {
   margin-top: 3vw;
@@ -457,8 +424,14 @@ h2 strong {
   transform: rotate(-90deg);
 }
 .support {
-  background: #0e293f;
+  background:
+    url('./media/support.svg') center bottom / 100% auto no-repeat,
+    radial-gradient(ellipse at 25% 105%, #234760, transparent 58%),
+    #0e293f;
   color: #fffaf1;
+}
+.support .inner {
+  padding-bottom: max(132px, 13vw);
 }
 .support .label,
 .application .label,
@@ -485,8 +458,7 @@ h2 strong {
   letter-spacing: -0.034em;
   margin: 0.55em 0;
 }
-.fund p,
-.application p {
+.fund p {
   color: #d2dee6;
   max-width: 30em;
   font-size: 0.94em;
@@ -524,6 +496,8 @@ details {
   border-block: 1px solid var(--rule);
 }
 summary {
+  gap: 1em;
+  text-wrap: balance;
   justify-content: space-between;
   font-weight: 600;
   font-size: 1.2em;
@@ -569,8 +543,14 @@ ol span {
   mask-image: linear-gradient(to top, #000, transparent 47%);
   z-index: -1;
 }
-.application p {
-  margin-top: 1.4em;
+.application .label {
+  font-size: clamp(20px, 1.9vw, 36px);
+  gap: 0.8em;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+.application h2 {
+  margin-top: 0.55em;
 }
 form {
   padding: 2.4vw;
@@ -632,6 +612,16 @@ form p[role] {
   color: var(--ink);
   margin: 0;
 }
+.legal {
+  margin: 0 var(--side);
+  padding: 1.45em 0 2em;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85em 2em;
+  font-size: clamp(13px, 0.96vw, 18px);
+  color: #435362;
+}
 @media (prefers-reduced-motion: reduce) {
   :root {
     scroll-behavior: auto;
@@ -653,18 +643,6 @@ form p[role] {
   }
   .brands {
     font-size: 9px;
-  }
-  dl {
-    grid-template-columns: 26% 38% 36%;
-  }
-  dl div + div {
-    padding-left: 4.7vw;
-  }
-  dl div + div svg {
-    left: 1.55vw;
-  }
-  dd {
-    font-size: 1.38vw;
   }
   .intro {
     padding-top: 110px;
@@ -782,8 +760,9 @@ form p[role] {
     line-height: 1.45;
   }
   .actions {
-    gap: 4vw;
-    font-size: clamp(12px, 3.39vw, 16px);
+    flex-direction: column;
+    gap: 14px;
+    font-size: clamp(14px, 3.8vw, 16px);
   }
   .actions .btn {
     font-size: 1em;
@@ -794,29 +773,6 @@ form p[role] {
   .label {
     font-size: clamp(9px, 2.55vw, 12px);
     letter-spacing: 0.08em;
-  }
-  dl {
-    grid-template-columns: 1fr;
-    padding: 6px var(--side);
-  }
-  dl div,
-  dl div + div {
-    padding: 13px 0 13px 42px;
-    border-left: 0;
-  }
-  dl div + div {
-    border-top: 1px solid #ffffff30;
-  }
-  dt svg,
-  dl div + div svg {
-    left: 0;
-    width: 25px;
-  }
-  dt {
-    font-size: 12px;
-  }
-  dd {
-    font-size: clamp(14px, 3.9vw, 18px);
   }
   .quote {
     padding: 46px var(--side) 68vw;
@@ -892,6 +848,14 @@ form p[role] {
     font-size: 16px;
     gap: 12px;
   }
+  .support {
+    background-size:
+      max(100%, 790px) auto,
+      auto;
+    background-position:
+      76% bottom,
+      center;
+  }
   .fund {
     gap: 28px;
     margin-top: 26px;
@@ -933,9 +897,8 @@ form p[role] {
   .application br {
     display: none;
   }
-  .application p {
-    font-size: 15px;
-    margin-top: 14px;
+  .application .label {
+    font-size: clamp(19px, 5.6vw, 27px);
   }
   form {
     padding: 20px;
@@ -943,7 +906,7 @@ form p[role] {
   form .btn {
     width: 100%;
   }
-  footer {
+  .footer-row {
     height: 90px;
     font-size: 12px;
   }
@@ -952,11 +915,6 @@ form p[role] {
   }
 }
 @media (max-width: 370px) {
-  .actions {
-    flex-direction: column;
-    gap: 17px;
-    font-size: 14px;
-  }
   .intro {
     padding-top: 96px;
   }
